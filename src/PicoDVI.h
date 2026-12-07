@@ -216,6 +216,15 @@ public:
   void swap(bool copy_framebuffer = false, bool copy_palette = false);
 
   /*!
+    @brief   Count of frames completed since begin(), counted as each
+             frame's last line is handed to the video output. Lets a sketch
+             wait for the next frame (for example to time its animation to
+             the display) without swapping buffers.
+    @return  Frames completed so far (wraps after 2^32).
+  */
+  uint32_t framesSent(void) const { return frames_sent; }
+
+  /*!
     @brief  Scanline-processing function used internally during video
             generation. User sketch code should never call this, but it
             needs to be public so that C code can access it.
@@ -231,6 +240,7 @@ protected:
   uint8_t *buffer_save;        ///< Original canvas buffer pointer
   uint8_t back_index = 0;      ///< Which of 2 buffers receives draw ops
   volatile bool swap_wait = 0; ///< For synchronizing fromt/back buffer swap
+  volatile uint32_t frames_sent = 0; ///< See framesSent()
 };
 
 /*!
@@ -275,6 +285,15 @@ public:
   void swap(bool copy_framebuffer = false);
 
   /*!
+    @brief   Count of frames completed since begin(), counted as each
+             frame's last line is handed to the video output. Lets a sketch
+             wait for the next frame (for example to time its animation to
+             the display) without swapping buffers.
+    @return  Frames completed so far (wraps after 2^32).
+  */
+  uint32_t framesSent(void) const { return frames_sent; }
+
+  /*!
     @brief  Video main loop handler invoked by underlying PicoDVI code.
             User sketch code should never call this, but it needs to be
             public so that C code can access it.
@@ -286,6 +305,8 @@ private:
   uint8_t *buffer_save;        // Original canvas buffer pointer
   uint8_t back_index = 0;      // Which of 2 buffers receives draw ops
   volatile bool swap_wait = 0; // For syncronizing front/back buffer swap
+  // Frames completed, see framesSent()
+  volatile uint32_t frames_sent = 0;
 };
 
 /*!

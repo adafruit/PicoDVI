@@ -191,6 +191,7 @@ void __not_in_flash_func(DVIGFX8::_scanline_callback)(void) {
   queue_add_blocking_u32(&dvi0.q_colour_valid, &b16); // Send it
 
   if (++scanline >= HEIGHT) {      // Next scanline...end of screen reached?
+    frames_sent++;                 // For framesSent()
     if (swap_wait) {               // Swap buffers?
       back_index = 1 - back_index; // Yes plz
       buffer = buffer_save + WIDTH * HEIGHT * back_index;
@@ -287,6 +288,7 @@ void __not_in_flash_func(DVIGFX1::_mainloop)(void) {
       tmds_encode_1bpp(colourbuf, tmdsbuf, WIDTH);
       queue_add_blocking_u32(&dvi0.q_tmds_valid, &tmdsbuf);
     }
+    frames_sent++;                 // For framesSent()
     if (swap_wait) {               // Swap buffers?
       back_index = 1 - back_index; // Yes plz
       buffer = buffer_save + ((WIDTH + 7) / 8) * HEIGHT * back_index;
