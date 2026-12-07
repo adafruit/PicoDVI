@@ -216,6 +216,25 @@ public:
   void swap(bool copy_framebuffer = false, bool copy_palette = false);
 
   /*!
+    @brief  Request a front/back framebuffer swap at the next vertical sync
+            and return at once, instead of waiting for it as swap() does,
+            so the caller can do other work in the meantime (swap() can
+            otherwise block for up to a whole frame). No contents are
+            copied. Does nothing if not double-buffered.
+  */
+  void swapBegin(void) {
+    if (dbuf)
+      swap_wait = 1;
+  }
+  /*!
+    @brief   Check whether a swap requested by swapBegin() is still waiting
+             for the vertical sync. Don't draw until it returns false: until
+             then, the back buffer still holds the frame waiting to be shown.
+    @return  true until the swap has happened.
+  */
+  bool swapPending(void) const { return swap_wait; }
+
+  /*!
     @brief  Scanline-processing function used internally during video
             generation. User sketch code should never call this, but it
             needs to be public so that C code can access it.
@@ -273,6 +292,25 @@ public:
                               frame-to-frame, rather than complete regen).
   */
   void swap(bool copy_framebuffer = false);
+
+  /*!
+    @brief  Request a front/back framebuffer swap at the next vertical sync
+            and return at once, instead of waiting for it as swap() does,
+            so the caller can do other work in the meantime (swap() can
+            otherwise block for up to a whole frame). No contents are
+            copied. Does nothing if not double-buffered.
+  */
+  void swapBegin(void) {
+    if (dbuf)
+      swap_wait = 1;
+  }
+  /*!
+    @brief   Check whether a swap requested by swapBegin() is still waiting
+             for the vertical sync. Don't draw until it returns false: until
+             then, the back buffer still holds the frame waiting to be shown.
+    @return  true until the swap has happened.
+  */
+  bool swapPending(void) const { return swap_wait; }
 
   /*!
     @brief  Video main loop handler invoked by underlying PicoDVI code.
