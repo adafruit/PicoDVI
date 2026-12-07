@@ -28,6 +28,8 @@ enum DVIresolution {
   DVI_RES_640x240p60, // "Tall" pixels, e.g. for 80-column text mode
   DVI_RES_800x240p60, // Same, 100-column
   DVI_RES_800x240p30, // Reduced refresh rate, less overclock required
+  // As 400x240p60 but exactly 60.000 Hz, not 59.52, for fixed 60 Hz panels
+  DVI_RES_400x240p60_exact,
   DVI_RES_1280x720p30 // Experimenting, not working, plz don't use
 };
 

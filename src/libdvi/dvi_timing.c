@@ -65,6 +65,25 @@ const struct dvi_timing __dvi_const(dvi_timing_800x480p_60hz) = {
 	.bit_clk_khz     = 295200
 };
 
+// 800x480p 60 Hz exactly: the mode above runs at 59.52 Hz, which a display
+// holding its panel at 60 Hz shows as a jerk every 2 seconds or so. 8 fewer
+// pixels of back porch make 984 x 500 at the same clock, 295 MHz bit clock
+const struct dvi_timing __dvi_const(dvi_timing_800x480p_60hz_exact) = {
+	.h_sync_polarity = false,
+	.h_front_porch   = 24,
+	.h_sync_width    = 72,
+	.h_back_porch    = 88,
+	.h_active_pixels = 800,
+
+	.v_sync_polarity = true,
+	.v_front_porch   = 3,
+	.v_sync_width    = 10,
+	.v_back_porch    = 7,
+	.v_active_lines  = 480,
+
+	.bit_clk_khz     = 295200
+};
+
 // 800x480p 30 Hz, 148 MHz bit clock. This is not a CEA mode either , but needs
 // lower overclock compared to dvi_timing_800x480p_60hz and the timing is
 // verified to work on https://www.adafruit.com/product/2232
