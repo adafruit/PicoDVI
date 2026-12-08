@@ -1,0 +1,12 @@
+@INCLUDE = ci/Doxyfile.default
+
+PROJECT_NAME = "PicoDVI - Adafruit Fork"
+INPUT = src
+# ci/doxy_gen_and_deploy.sh rewrites this line to redirect the output.
+HTML_OUTPUT = html
+
+# Doxygen 1.8.13 cannot match member definitions wrapped in the Pico SDK's
+# __not_in_flash_func() to their declarations; expand it to the bare name.
+MACRO_EXPANSION = YES
+EXPAND_ONLY_PREDEF = YES
+PREDEFINED += "__not_in_flash_func(x)=x"
